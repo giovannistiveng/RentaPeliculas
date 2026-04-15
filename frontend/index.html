@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>RentaPeliculas - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gestión de Alquileres</h1>
+
+        <section class="card">
+            <div class="header-flex">
+                <h2>Alquileres Pendientes</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Película</th>
+                        <th>Vence</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-activos"></tbody>
+            </table>
+        </section>
+
+        <div class="grid">
+            <div class="form-section">
+                <h3>Nueva Renta</h3>
+                <form id="form-alquiler">
+                    <select id="sel-cliente" required></select>
+                    <select id="sel-pelicula" required></select>
+                    <input type="date" id="f-ini" required>
+                    <input type="date" id="f-fin" required>
+                    <button type="submit">Registrar Alquiler</button>
+                </form>
+            </div>
+
+            <div class="form-section">
+                <h3>Nuevo Cliente</h3>
+                <form id="form-cliente">
+                    <input type="text" id="nom-cli" placeholder="Nombre" required>
+                    <input type="text" id="tel-cli" placeholder="Teléfono" required>
+                    <button type="submit">Guardar Cliente</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="header-flex">
+                    <h3>Inventario</h3>
+                    <button id="openModal" class="btn-add">+</button>
+                </div>
+                <ul id="lista-inventario"></ul>
+            </div>
+            <div class="card">
+                <h3>Multas</h3>
+                <ul id="lista-multas"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPeli" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Agregar Película</h3>
+            <input type="text" id="new-peli-title" placeholder="Título">
+            <select id="sel-gen-modal"></select>
+            <button onclick="savePeli()">Guardar Película</button>
+            <hr>
+            <h3>Nuevo Género</h3>
+            <input type="text" id="new-gen-name" placeholder="Nombre Género">
+            <button onclick="saveGen()" class="btn-alt">Crear Género</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
